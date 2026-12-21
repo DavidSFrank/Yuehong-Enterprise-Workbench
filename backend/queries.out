@@ -1,0 +1,49 @@
+SELECT '客户' AS 表, COUNT(*) AS 行数 FROM customers
+UNION ALL SELECT '联系人', COUNT(*) FROM contacts
+UNION ALL SELECT '商机', COUNT(*) FROM opportunities
+UNION ALL SELECT '事线', COUNT(*) FROM events
+UNION ALL SELECT '评论', COUNT(*) FROM event_comments
+UNION ALL SELECT '待办', COUNT(*) FROM tasks
+UNION ALL SELECT '成员', COUNT(*) FROM members;
+表 | 行数
+客户 | 6
+联系人 | 9
+商机 | 7
+事线 | 22
+评论 | 3
+待办 | 7
+成员 | 4
+
+SELECT id, customer_id, line, stage, days, amount_cents, paid_cents, contract_total_cents FROM opportunities ORDER BY list_pos;
+id | customer_id | line | stage | days | amount_cents | paid_cents | contract_total_cents
+o1 | c1 | ai | 2 | 6 | 18000000 | 0 | 0
+o2 | c2 | ai | 4 | 23 | 32000000 | 0 | 0
+o3 | c3 | wb | 4 | 3 | 5400000 | 0 | 0
+o4 | c4 | ai | 2 | 19 | 7600000 | 0 | 0
+o5 | c5 | wb | 1 | 24 | 980000 | 0 | 0
+o6 | c6 | ai | 5 | 0 | 24000000 | 12000000 | 24000000
+o7 | c6 | ai | 1 | 8 | 12000000 | 0 | 0
+
+SELECT id, customer_id, type, date, time, array_pos FROM events ORDER BY array_pos LIMIT 6;
+id | customer_id | type | date | time | array_pos
+e1 | c1 | task | 12-06 | 10:32 | 0
+e2 | c1 | talk | 12-06 | 09:14 | 1
+e3 | c1 | doc | 12-03 | 15:40 | 2
+e4 | c1 | stage | 11-28 | 11:05 | 3
+e5 | c1 | visit | 11-20 | 14:20 | 4
+e6 | c1 | create | 11-18 | 16:02 | 5
+
+SELECT id, customer_id, type, date, time FROM events ORDER BY date || ' ' || time DESC, array_pos ASC LIMIT 12;
+id | customer_id | type | date | time
+e15 | c6 | talk | 12-08 | 10:15
+e1 | c1 | task | 12-06 | 10:32
+e2 | c1 | talk | 12-06 | 09:14
+e10 | c3 | talk | 12-05 | 11:20
+e20 | c1 | touch | 12-03 | 16:30
+e3 | c1 | doc | 12-03 | 15:40
+e18 | c2 | touch | 12-02 | 16:20
+e21 | c6 | touch | 11-28 | 15:00
+e14 | c6 | deal | 11-28 | 14:00
+e4 | c1 | stage | 11-28 | 11:05
+e7 | c2 | talk | 11-27 | 16:10
+e17 | c2 | touch | 11-26 | 11:30
